@@ -24,6 +24,7 @@ Thirty days of usage for eight services, turned into a page an ops lead can scan
 Everything fixed is listed under "Data quality" at the bottom of the page and in `/api/meta`, so nothing is changed silently.
 
 ## Layout
+- `api/` Vercel serverless functions (same logic as the local server, via `src/api.js`)
 - `src/clean.js` data cleaning, `src/stats.js` aggregation + trend rules, `src/server.js` API (`/api/meta`, `/api/report?service=&from=&to=`) and static files
 - `web/src/` React (Vite) components: `App` holds state and fetching; `Filters`, `Attention`, `Cards`, `ServiceTable`, `Sparkline` are presentational. `npm start` builds to `dist/`
 - `test/` tests for the cleaning rules, trend detection, and the real file
