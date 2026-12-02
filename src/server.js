@@ -15,7 +15,8 @@ const meta = {
   issues,
 };
 
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
+const dist = path.join(root, 'dist');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
 const send = (res, code, body, type = 'application/json') => {
   res.writeHead(code, { 'Content-Type': type + '; charset=utf-8' });
   res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
@@ -32,8 +33,8 @@ export const server = http.createServer((req, res) => {
     return send(res, 200, buildReport(rows, q));
   }
   const file = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
-  const full = path.join(root, 'public', file);
-  if (!full.startsWith(path.join(root, 'public') + path.sep) || !fs.existsSync(full)) return send(res, 404, 'Not found', 'text/plain');
+  const full = path.join(dist, file);
+  if (!full.startsWith(dist + path.sep) || !fs.existsSync(full)) return send(res, 404, 'Not found', 'text/plain');
   send(res, 200, fs.readFileSync(full), TYPES[path.extname(full)] ?? 'text/plain');
 });
 

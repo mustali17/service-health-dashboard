@@ -2,8 +2,8 @@
 
 Thirty days of usage for eight services, turned into a page an ops lead can scan in a minute.
 
-**Run:** `npm start`, then open http://localhost:3000 (Node 20+, no dependencies to install).
-**Test:** `npm test`
+**Run:** `npm install && npm start`, then open http://localhost:3000 (Node 20+). `npm start` builds the React app and serves it plus the API from one Node process.
+**Test:** `npm test`  **Dev with hot reload:** `npm run serve` in one terminal, `npm run dev` in another.
 
 ## What the page shows
 - **Error rate**: request-weighted, across whatever filter is selected. Is the platform healthy?
@@ -25,10 +25,10 @@ Everything fixed is listed under "Data quality" at the bottom of the page and in
 
 ## Layout
 - `src/clean.js` data cleaning, `src/stats.js` aggregation + trend rules, `src/server.js` API (`/api/meta`, `/api/report?service=&from=&to=`) and static files
-- `public/` plain HTML/JS/CSS, no build step
+- `web/src/` React (Vite) components: `App` holds state and fetching; `Filters`, `Attention`, `Cards`, `ServiceTable`, `Sparkline` are presentational. `npm start` builds to `dist/`
 - `test/` tests for the cleaning rules, trend detection, and the real file
 
 ## Caveats / what I'd change
 - Period p95 is a request-weighted mean of daily p95s. It is an approximation; a true p95 needs raw latencies.
 - Alert thresholds are fixed guesses. With more time I would compare against each service's own normal variation (e.g. z-score) and account for weekday/weekend volume swings.
-- The filter UI isn't tested in a browser beyond a manual check; there are no API-level tests.
+- No component or API-level tests; the UI was only checked by rendering components with the real data and loading the served page.
