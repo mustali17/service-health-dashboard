@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service health</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>Service health</h1>
+  <div class="filters">
+    <label>Service <select id="service"><option value="">All services</option></select></label>
+    <label>From <input type="date" id="from"></label>
+    <label>To <input type="date" id="to"></label>
+    <label>Search <input type="search" id="q" placeholder="service or region"></label>
+  </div>
+</header>
+<main>
+  <section id="attention" aria-live="polite"></section>
+  <section id="cards" class="cards"></section>
+  <section>
+    <table id="table">
+      <thead><tr><th>Service</th><th>Status</th><th class="n">Error rate</th><th>Error trend</th><th class="n">p95 (ms)</th><th class="n">Requests</th><th class="n">Cost</th><th class="n">$ / 1k req</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+  <details id="quality"><summary>Data quality: what was fixed before these numbers were computed</summary><ul></ul></details>
+</main>
+<script src="/app.js" type="module"></script>
+</body>
+</html>
